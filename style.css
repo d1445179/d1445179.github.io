@@ -1,0 +1,225 @@
+:root {
+    --bg-color: #f4f6f9;
+    --board-bg: #dca762;
+    --board-line: #3a2200;
+    --black-piece: #1a1a1a;
+    --white-piece: #f8f8f8;
+    --primary-color: #2c3e50;
+    --hover-black: rgba(0, 0, 0, 0.3);
+    --hover-white: rgba(255, 255, 255, 0.4);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 24px;
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 12px 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+#status {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.player-turn {
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.player-turn.black {
+    background-color: var(--black-piece);
+}
+
+.player-turn.white {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+.btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background-color: #1a252f;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.board-container {
+    display: flex;
+    justify-content: center;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    background-color: var(--board-bg);
+    padding: 12px;
+    border-radius: 4px;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: 4px solid #8e5c26;
+}
+
+.cell {
+    width: clamp(20px, 5.5vw, 32px);
+    height: clamp(20px, 5.5vw, 32px);
+    position: relative;
+    cursor: pointer;
+}
+
+/* Background grid lines */
+.cell::before, .cell::after {
+    content: '';
+    position: absolute;
+    background-color: var(--board-line);
+    z-index: 1;
+}
+
+/* Horizontal line */
+.cell::before {
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    transform: translateY(-50%);
+}
+
+/* Vertical line */
+.cell::after {
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    transform: translateX(-50%);
+}
+
+/* Edge corrections */
+.cell[data-col="0"]::before { left: 50%; }
+.cell[data-col="14"]::before { right: 50%; }
+.cell[data-row="0"]::after { top: 50%; }
+.cell[data-row="14"]::after { bottom: 50%; }
+
+/* Hover piece effect - via CSS radial gradient */
+.board.black-turn .cell:not(.has-piece):hover {
+    background-image: radial-gradient(circle at 50% 50%, var(--hover-black) 42%, transparent 45%);
+}
+
+.board.white-turn .cell:not(.has-piece):hover {
+    background-image: radial-gradient(circle at 50% 50%, var(--hover-white) 42%, transparent 45%);
+}
+
+.piece {
+    position: absolute;
+    top: 8%;
+    left: 8%;
+    width: 84%;
+    height: 84%;
+    border-radius: 50%;
+    z-index: 2;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    animation: dropIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes dropIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.piece.black {
+    background: radial-gradient(circle at 30% 30%, #555, #111);
+}
+
+.piece.white {
+    background: radial-gradient(circle at 30% 30%, #fff, #d4d4d4);
+}
+
+/* Last move indicator */
+.piece.last-move::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 24%;
+    height: 24%;
+    background-color: rgba(255, 0, 0, 0.8);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 4px rgba(255, 0, 0, 0.5);
+}
+
+@media (max-width: 500px) {
+    .container {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .game-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}

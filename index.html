@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋遊戲</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>五子棋 Gomoku</h1>
+            <p class="subtitle">先連成五子者獲勝！</p>
+        </header>
+
+        <section class="game-info">
+            <div id="status">目前輪到：<span class="player-turn black">黑子</span></div>
+            <button id="restart-btn" class="btn">重新開始</button>
+        </section>
+
+        <section class="board-container">
+            <div id="board" class="board black-turn"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
